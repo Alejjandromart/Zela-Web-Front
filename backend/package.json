@@ -1,0 +1,25 @@
+{
+  "name": "zela-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API do Zela — Sistema Web de Gestão de Chamados de Manutenção",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 tests/app.test.js && node --test --test-concurrency=1 tests/db.test.js tests/transaction.unit.test.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed:demo": "node scripts/seed-demo.js"
+  },
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "busboy": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
