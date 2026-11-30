@@ -1,28 +1,23 @@
-const areaChamado = document.querySelector('[data-chamado]');
-
-if (areaChamado) {
-  const numero = new URLSearchParams(window.location.search).get('numero');
-  const chamado = listarChamados().find(item => item.numero === numero);
-  if (!chamado) {
-    document.querySelector('#chamado-ausente').hidden = false;
-  } else {
-    const consulta = new URLSearchParams({ numero }).toString();
-    document.querySelector('#voltar-pagina').href = './detalhes-chamado.html?' + consulta;
-    const rotuloNumero = document.querySelector('[data-numero]');
-    const resumo = document.querySelector('[data-resumo]');
-    if (rotuloNumero) rotuloNumero.textContent = 'Chamado #' + numero;
-    if (resumo) resumo.textContent = chamado.titulo + ' · ' + chamado.local;
-    for (const link of document.querySelectorAll('[data-destino]')) link.search = consulta;
-    areaChamado.hidden = false;
-
-    const fotos = document.querySelector('#anexos-chamado');
-    const conversa = document.querySelector('#discussao-chamado');
-    if (fotos) fotos.append(criarAnexosChamado(chamado));
-    if (conversa) conversa.append(criarDiscussaoChamado(chamado.numero, 'Você · Solicitante'));
+ZelaApi.sessionReady.then(async user => {
+  if (!user || user.perfil !== 'solicitante') { location.replace('../../login.html'); return; }
+  const area = document.querySelector('[data-chamado]');
+  if (area) {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || params.get('numero');
+    try {
+      const chamado = await ZelaRecursos.obterChamado(id);
+      const consulta = new URLSearchParams({ id }).toString();
+      document.querySelector('#voltar-pagina').href = './detalhes-chamado.html?' + consulta;
+      document.querySelector('[data-numero]')?.replaceChildren(document.createTextNode('Chamado #' + chamado.id));
+      document.querySelector('[data-resumo]')?.replaceChildren(document.createTextNode(chamado.titulo + ' · ' + chamado.local.nome));
+      document.querySelectorAll('[data-destino]').forEach(link => { link.search = consulta; });
+      area.hidden = false;
+      const anexos = document.querySelector('#anexos-chamado');
+      const comentarios = document.querySelector('#discussao-chamado');
+      if (anexos) anexos.append(criarAnexosChamado(chamado));
+      if (comentarios) comentarios.append(criarDiscussaoChamado(chamado, user.nome));
+    } catch { document.querySelector('#chamado-ausente').hidden = false; }
   }
-}
-
-const sair = document.querySelector('#sair-conta');
-if (sair) {
-  sair.addEventListener('click', () => sessionStorage.removeItem('zela-acesso-demonstracao'));
-}
+  const sair = document.querySelector('#sair-conta');
+  if (sair) sair.addEventListener('click', async event => { event.preventDefault(); await ZelaApi.logout(); location.assign('../../login.html'); });
+}).catch(() => location.replace('../../login.html'));

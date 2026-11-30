@@ -1,58 +1,69 @@
 const login = document.querySelector('#form-login');
 const cadastro = document.querySelector('#form-cadastro');
 const formulario = login ?? cadastro;
+const mensagem = document.querySelector('#acesso-mensagem');
 
-formulario.addEventListener('submit', async (evento) => {
-  evento.preventDefault();
+function mostrarMensagem(texto, erro = true) {
+  if (!mensagem) return;
+  mensagem.textContent = texto;
+  mensagem.hidden = false;
+  mensagem.classList.toggle('access-note--error', erro);
+}
 
-  if (cadastro) {
-    const { nome, senha, confirmarSenha } = cadastro.elements;
-    if (nome.value.trim() === '') {
-      nome.setCustomValidity('Digite seu nome.');
-      nome.reportValidity();
-      return;
-    }
+function alternarEnvio(ativo) {
+  const botao = formulario?.querySelector('button[type="submit"]');
+  if (!botao) return;
+  botao.disabled = ativo;
+  botao.setAttribute('aria-busy', String(ativo));
+  if (ativo) botao.dataset.textoOriginal = botao.textContent;
+  botao.textContent = ativo ? 'Aguarde…' : (botao.dataset.textoOriginal || botao.textContent);
+}
 
-    if (senha.value !== confirmarSenha.value) {
-      confirmarSenha.setCustomValidity('As senhas precisam ser iguais.');
-      confirmarSenha.reportValidity();
-      return;
-    }
-
-    window.location.assign('./login.html?cadastro=simulado');
+async function enviarCadastro() {
+  const { nome, email, senha, confirmarSenha } = cadastro.elements;
+  if (nome.value.trim() === '') {
+    nome.setCustomValidity('Digite seu nome.');
+    nome.reportValidity();
     return;
   }
+  if (senha.value !== confirmarSenha.value) {
+    confirmarSenha.setCustomValidity('As senhas precisam ser iguais.');
+    confirmarSenha.reportValidity();
+    return;
+  }
+  alternarEnvio(true);
+  try {
+    await ZelaApi.cadastro(nome.value, email.value, senha.value);
+    window.location.assign('./login.html?cadastro=sucesso');
+  } catch (error) {
+    mostrarMensagem(error.message);
+    alternarEnvio(false);
+  }
+}
 
-  const email = login.elements.email.value.trim().toLowerCase();
-  const tecnico = listarTecnicos().find(conta => conta.email === email
-    || (email === 'tecnico@ufam.edu.br' && conta.id === 'carlos'));
-  const senha = login.elements.senha;
-  if (tecnico?.senhaHash && tecnico.senhaHash !== await hashSenhaDemo(senha.value)) {
-    senha.setCustomValidity('Senha incorreta.');
+async function enviarLogin() {
+  const { email, senha } = login.elements;
+  alternarEnvio(true);
+  try {
+    const user = await ZelaApi.login(email.value, senha.value);
+    ZelaApi.redirectForProfile(user);
+  } catch (error) {
+    mostrarMensagem(error.message || 'E-mail ou senha inválidos.');
+    senha.setCustomValidity(error.status === 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível entrar.');
     senha.reportValidity();
-    return;
+    alternarEnvio(false);
   }
-  sessionStorage.removeItem('zela-perfil-admin');
-  if (email === 'admin@ufam.edu.br') {
-    sessionStorage.removeItem('zela-perfil-tecnico');
-    sessionStorage.setItem('zela-perfil-admin', 'ativo');
-    window.location.assign('./html/admin/admin.html');
-    return;
-  }
-  const perfil = tecnico?.id;
+}
 
-  sessionStorage.setItem('zela-acesso-demonstracao', 'ativo');
-  if (perfil) {
-    sessionStorage.setItem('zela-perfil-tecnico', perfil);
-    window.location.assign('./html/tecnico/inicio-tecnico.html');
-  } else {
-    sessionStorage.removeItem('zela-perfil-tecnico');
-    window.location.assign('./html/solicitante/index.html');
-  }
+if (formulario) formulario.addEventListener('submit', evento => {
+  evento.preventDefault();
+  if (formulario.dataset.enviando === 'true') return;
+  formulario.dataset.enviando = 'true';
+  const envio = cadastro ? enviarCadastro() : enviarLogin();
+  envio.finally(() => { formulario.dataset.enviando = 'false'; });
 });
 
 if (login) login.addEventListener('input', () => login.elements.senha.setCustomValidity(''));
-
 if (cadastro) {
   const { nome, senha, confirmarSenha } = cadastro.elements;
   nome.addEventListener('input', () => nome.setCustomValidity(''));
@@ -61,8 +72,8 @@ if (cadastro) {
   }
 }
 
-if (login && new URLSearchParams(window.location.search).get('cadastro') === 'simulado') {
+if (login && new URLSearchParams(window.location.search).get('cadastro') === 'sucesso') {
   document.querySelector('#cadastro-concluido').hidden = false;
 }
 
-formulario.querySelector('button[type="submit"]').disabled = false;
+if (formulario) formulario.querySelector('button[type="submit"]').disabled = false;

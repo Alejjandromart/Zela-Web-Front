@@ -1,14 +1,14 @@
-(() => {
+ZelaApi.sessionReady.then(async user => {
   const pagina = document.body.dataset.pagina;
   const conteudo = document.querySelector('#conteudo');
   const consulta = new URLSearchParams(location.search);
-  const chavePerfil = 'zela-perfil-tecnico';
-  const perfis = Object.fromEntries(listarTecnicos().map(({ id, nome }) => [id, nome]));
-  const perfil = sessionStorage.getItem(chavePerfil);
-  if (!Object.hasOwn(perfis, perfil)) {
+  const perfis = {};
+  const perfil = user?.id;
+  if (!user || user.perfil !== 'tecnico') {
     location.replace('../../login.html');
     return;
   }
+  perfis[perfil] = user.nome;
   const estados = { aberto: 'Aberto', andamento: 'Em atendimento', concluido: 'Concluído' };
   const classesEstado = { aberto: 'open', andamento: 'progress', concluido: 'done' };
   const rotas = {
@@ -308,18 +308,16 @@
     const form = elemento('form');
     const aviso = mensagem();
     form.append(acoes(botao('Iniciar atendimento'), link('Voltar à lista', voltarPara, null, true)), aviso);
-    form.addEventListener('submit', evento => {
+    form.addEventListener('submit', async evento => {
       evento.preventDefault();
-      const atual = listarServicos().find(item => item.numero === servico.numero);
-      if (!podeAlterar(atual, 'aberto')) {
-        location.replace(url(rotaServico(atual), atual));
-        return;
-      }
+      const botaoInicio = form.querySelector('button[type="submit"]');
+      botaoInicio.disabled = true;
       try {
-        salvarEventoServico(atual, 'Técnico iniciou o atendimento.', { estado: 'andamento' });
+        await ZelaRecursos.alterarEstado(servico.id, { estado: 'em_atendimento' });
         location.assign(url('detalhes', servico));
-      } catch {
-        aviso.textContent = 'Não foi possível iniciar o atendimento. Tente novamente.';
+      } catch (error) {
+        aviso.textContent = error.message || 'Não foi possível iniciar o atendimento. Tente novamente.';
+        botaoInicio.disabled = false;
       }
     });
     conteudo.append(
@@ -399,19 +397,11 @@
         return;
       }
       confirmar.disabled = true;
-      let fotoId;
       try {
-        if (arquivo) {
-          fotoId = 'reparo-' + crypto.randomUUID();
-          await acessarFotos('readwrite', fotos => fotos.put(arquivo, fotoId));
-        }
-        const atual = listarServicos().find(item => item.numero === servico.numero);
-        if (!podeAlterar(atual, 'andamento')) throw new Error('Atendimento atualizado');
-        salvarEventoServico(atual, 'Atendimento concluído.', { estado: 'concluido', nota: texto, fotoConclusaoId: fotoId });
+        await ZelaRecursos.alterarEstado(servico.id, { estado: 'concluido', nota_conclusao: texto }, arquivo);
         location.assign(url('detalhes', servico));
-      } catch {
-        if (fotoId) await acessarFotos('readwrite', fotos => fotos.delete(fotoId)).catch(() => {});
-        aviso.textContent = 'Não foi possível concluir o atendimento. Tente novamente.';
+      } catch (error) {
+        aviso.textContent = error.message || 'Não foi possível concluir o atendimento. Tente novamente.';
         confirmar.disabled = false;
       }
     });
@@ -444,13 +434,29 @@
       botao.addEventListener('click', () => perfilDialogo.showModal());
     });
     perfilDialogo.querySelector('[data-nome-perfil]').textContent = perfis[perfil];
-    perfilDialogo.querySelector('[data-sair]').addEventListener('click', () => {
-      sessionStorage.removeItem(chavePerfil);
-      sessionStorage.removeItem('zela-acesso-demonstracao');
+    perfilDialogo.querySelector('[data-sair]').addEventListener('click', async evento => {
+      evento.preventDefault();
+      await ZelaApi.logout();
+      location.assign('../../login.html');
     });
   }
 
-  const servicos = listarServicos().filter(podeConsultar);
+  const respostaChamados = await ZelaRecursos.listarChamados({ limite: 100 });
+  const servicos = ZelaRecursos.items(respostaChamados).map(item => {
+    const principal = item.equipe?.find(membro => membro.papel === 'principal');
+    const colaboradores = (item.equipe || []).filter(membro => membro.papel === 'colaborador');
+    [principal, ...colaboradores].filter(Boolean).forEach(membro => { perfis[membro.tecnico.id] = membro.tecnico.nome; });
+    return {
+      ...item,
+      numero: item.id,
+      local: item.local.nome,
+      categoria: item.categoria.nome,
+      estado: item.estado === 'em_atendimento' ? 'andamento' : item.estado,
+      principal: principal?.tecnico.id || null,
+      colaboradores: colaboradores.map(membro => membro.tecnico.id),
+      nota: item.nota_conclusao,
+    };
+  }).filter(podeConsultar);
   if (pagina === 'inicio') {
     inicio(servicos);
   } else if (pagina === 'lista' || pagina === 'concluidos') {
@@ -483,4 +489,4 @@
       location.replace(url(rotaServico(servico), servico));
     }
   }
-})();
+}).catch(() => location.replace('../../login.html'));

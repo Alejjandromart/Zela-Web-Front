@@ -97,6 +97,11 @@ a { color: var(--color-primary-hover); }
   font-size: var(--font-sm);
 }
 
+.access-note--error {
+  background: var(--color-danger-soft, #fff1f2);
+  color: var(--color-danger, #b42318);
+}
+
 .login-main .access-note { margin-block-start: var(--space-4); }
 
 .access-button {

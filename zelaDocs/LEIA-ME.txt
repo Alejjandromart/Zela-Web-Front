@@ -1,0 +1,11 @@
+PACOTE OBSIDIAN — ZELA
+
+1. Extraia o ZIP em uma pasta temporária.
+2. Copie O CONTEÚDO de `docs/` para a raiz do cofre Obsidian que você já criou dentro do projeto. Você pode copiar pelo gerenciador de arquivos do Ubuntu, sem comandos.
+3. Copie `AGENTS.md` para a raiz do repositório Zela (a mesma que contém `frontend/` e `README.md`), não para dentro de docs/.
+4. Se o vault atual não for `docs/`, os links entre notas continuam funcionando, mas ajuste os caminhos de `docs/` em AGENTS.md, ou organize o vault como `docs/`.
+5. Confira as notas pelo Obsidian e abra `00 - Inicio Zela.md`.
+6. Não substitua arquivos existentes com mesmo nome sem revisar.
+
+Os dois documentos-fonte foram preservados em Markdown; imagens em base64 foram extraídas para a pasta anexos/.
+Os resumos são auxiliares. Para implementar regras e API, use os documentos integrais.
