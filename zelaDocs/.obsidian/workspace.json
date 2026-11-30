@@ -1,0 +1,234 @@
+{
+  "main": {
+    "id": "911cb404eeee0c07",
+    "type": "split",
+    "children": [
+      {
+        "id": "aa4d004eeee55057",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9f8622b0eeae13bb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/01-Fontes/Fonte - Banco de Dados e API.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Fonte - Banco de Dados e API"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2a55c8407e49416a",
+    "type": "split",
+    "children": [
+      {
+        "id": "e30f2822b52e200f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6933822534f5e11f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "582e0515e21d877f",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "ab751c6a794cbf8f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "16d765bd14fb8a09",
+    "type": "split",
+    "children": [
+      {
+        "id": "d2aaab8980c38e15",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3ea730fb62dd6b48",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "docs/01-Fontes/Fonte - Banco de Dados e API.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "e6804764cd646759",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Sem título.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "1098ca636f305ae9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "d2d28bb5c6ce7bc8",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "2b8252d7a0af6589",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Sem título.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "9f8622b0eeae13bb",
+  "lastOpenFiles": [
+    "Zela_Obsidian_Organizado/AGENTS.md",
+    "LEIA-ME.txt",
+    "AGENTS.md",
+    "docs/anexos/fonte-2-figura-4.png",
+    "docs/anexos/fonte-2-figura-3.png",
+    "docs/anexos/fonte-2-figura-2.png",
+    "docs/anexos/fonte-2-figura-1.png",
+    "docs/anexos/fonte-1-figura-6.png",
+    "docs/anexos/fonte-1-figura-5.png",
+    "docs/anexos/fonte-1-figura-4.png",
+    "docs/anexos/fonte-1-figura-3.png",
+    "docs/anexos/fonte-1-figura-2.png",
+    "docs/anexos/fonte-1-figura-1.png",
+    "docs/04-Gestao/Plano de Implementacao.md",
+    "docs/04-Gestao/Estado Atual e Proximas Tarefas.md",
+    "docs/04-Gestao/Decisoes Tecnicas.md",
+    "docs/03-Backend/Regras de Negocio.md",
+    "docs/03-Backend/Contrato da API.md",
+    "docs/03-Backend/Banco de Dados.md",
+    "docs/03-Backend/Arquitetura do Backend.md",
+    "docs/02-Sistema/Visao Geral do Zela.md",
+    "docs/02-Sistema/Requisitos e Rastreabilidade.md",
+    "docs/02-Sistema/Estado do Frontend.md",
+    "docs/01-Fontes/Fonte - Escopo e Requisitos.md",
+    "docs/01-Fontes/Fonte - Banco de Dados e API.md",
+    "docs/anexos",
+    "docs/04-Gestao",
+    "docs/03-Backend",
+    "docs/02-Sistema",
+    "docs/01-Fontes",
+    "docs/00 - Inicio Zela.md",
+    "docs",
+    "Zela_Obsidian_Organizado/docs/00 - Inicio Zela.md",
+    "01-documentacao/Zela - Modelagem do Banco de Dados e Especificacao da API.md",
+    "01-documentacao/Zela - Gerenciamento Escopo Requisitos.md",
+    "Sem título.md",
+    "01-documentacao",
+    "Zela - Gerenciamento Escopo Requisitos.md",
+    "Zela - Modelagem do Banco de Dados e Especificacao da API.md",
+    "crie um link.md",
+    "Bem-vindo.md"
+  ]
+}

@@ -1,224 +1,140 @@
-const formulario = document.querySelector('#novo-chamado');
-const categoria = document.querySelector('#categoria');
-const localizacao = document.querySelector('#localizacao');
-const voltar = document.querySelector('#voltar');
-const nomeEtapa = document.querySelector('#nome-etapa');
-const detalhes = document.querySelector('#detalhes');
-const etapas = [
-  { painel: categoria, nome: 'Categoria' },
-  { painel: localizacao, nome: 'Localização' },
-  { painel: detalhes, nome: 'Descrição' },
-];
-let indiceEtapa = 0;
-const confirmacao = document.querySelector('#confirmacao');
-const seletorFoto = document.querySelector('#seletor-foto');
-const previaFoto = document.querySelector('#previa-foto');
-const imagemFoto = document.querySelector('#imagem-foto');
-const removerFoto = document.querySelector('#remover-foto');
-const { titulo, descricao, foto } = formulario.elements;
-const nomeFoto = document.querySelector('#nome-foto');
-const erroArquivo = document.querySelector('#erro-arquivo');
-const recuperarFoto = document.querySelector('#recuperar-foto');
-const enviarChamado = document.querySelector('#enviar-chamado');
-const enviarSemFoto = document.querySelector('#enviar-sem-foto');
-let simularFalhaFoto = new URLSearchParams(window.location.search).get('falha-foto') === '1';
-let urlFoto;
-
-function exibirFalhaFoto(exibir) {
-  recuperarFoto.hidden = !exibir;
-  enviarChamado.hidden = exibir;
-  if (exibir) recuperarFoto.querySelector('h2').focus();
-}
-
-const bloco = formulario.elements.bloco;
-const ambiente = formulario.elements.ambiente;
-
-const catalogo = lerCatalogo();
-const categoriasAtivas = catalogo.categoria.filter(item => item.ativo);
-const opcoesOriginais = [...categoria.querySelectorAll('.category-option')];
-opcoesOriginais.forEach(opcao => opcao.remove());
-for (const item of categoriasAtivas) {
-  const opcao = opcoesOriginais[Number(item.id)] ?? document.createElement('label');
-  opcao.className = 'category-option';
-  const campo = opcao.querySelector('input') ?? document.createElement('input');
-  const simbolo = document.createElement('span');
-  simbolo.setAttribute('aria-hidden', 'true');
-  simbolo.textContent = item.icone || '◆';
-  campo.type = 'radio';
-  campo.name = 'categoria';
-  campo.value = item.nome;
-  campo.required = true;
-  opcao.replaceChildren(campo, opcao.querySelector('svg') ?? simbolo, item.nome);
-  categoria.querySelector('fieldset').append(opcao);
-}
-const locaisAtivos = catalogo.local.filter(item => item.ativo);
-const blocos = [...new Set(locaisAtivos.map(item => item.bloco))].sort();
-bloco.replaceChildren(new Option('Selecione um bloco', ''));
-for (const nome of blocos) bloco.add(new Option(nome, nome));
-
-if (!categoriasAtivas.length || !locaisAtivos.length) {
-  categoria.querySelector('button').disabled = true;
-  document.querySelector('#ajuda-categoria').textContent = 'Não há categorias ou locais disponíveis para registrar um chamado.';
-}
-
-function atualizarAmbientes() {
-  const ambientes = locaisAtivos.filter(item => item.bloco === bloco.value);
-  const instrução = ambientes.length ? 'Selecione um ambiente' : 'Selecione um bloco primeiro';
-
-  ambiente.replaceChildren(new Option(instrução, ''));
-  for (const { id, nome } of ambientes) {
-    ambiente.add(new Option(nome, id));
-  }
-
-  ambiente.disabled = ambientes.length === 0;
-}
-
-function exibirEtapa(moverFoco = false) {
-  if (!confirmacao.hidden) return;
-
-  const id = window.location.hash.slice(1);
-  const solicitada = etapas.findIndex(({ painel }) => painel.id === id);
-  const categoriaPreenchida = Boolean(formulario.elements.categoria.value);
-  const localPreenchido = Boolean(bloco.value && ambiente.value);
-  const ultimaDisponivel = categoriaPreenchida ? (localPreenchido ? 2 : 1) : 0;
-  indiceEtapa = Math.min(Math.max(solicitada, 0), ultimaDisponivel);
-
-  const atual = etapas[indiceEtapa];
-  if (solicitada > indiceEtapa) {
-    window.history.replaceState(null, '', '#' + atual.painel.id);
-  }
-
-  for (const { painel } of etapas) {
-    painel.hidden = painel !== atual.painel;
-    painel.querySelector('fieldset').disabled = painel.hidden;
-  }
-
-  nomeEtapa.textContent = atual.nome;
-  const anterior = etapas[indiceEtapa - 1];
-  voltar.href = anterior ? '#' + anterior.painel.id : './index.html';
-
-  if (moverFoco) atual.painel.querySelector('h1').focus();
-}
-
-let registrandoChamado = false;
-
-formulario.addEventListener('submit', async (evento) => {
-  evento.preventDefault();
-  if (registrandoChamado || !confirmacao.hidden) return;
-  const proxima = etapas[indiceEtapa + 1];
-  if (proxima) {
-    window.location.hash = proxima.painel.id;
-    return;
-  }
-
-  for (const campo of [titulo, descricao]) {
-    if (!campo.value.trim()) {
-      campo.setCustomValidity('Preencha este campo.');
-      campo.reportValidity();
-      return;
-    }
-  }
-
-  if (evento.submitter === enviarSemFoto) {
-    foto.value = '';
-    atualizarFoto();
-  }
-
-  if (foto.files.length && simularFalhaFoto) {
-    simularFalhaFoto = false;
-    exibirFalhaFoto(true);
-    return;
-  }
-
+(function () {
+  'use strict';
+  const formulario = document.querySelector('#novo-chamado');
+  const categoria = document.querySelector('#categoria');
+  const localizacao = document.querySelector('#localizacao');
+  const detalhes = document.querySelector('#detalhes');
+  const bloco = formulario.elements.bloco;
+  const ambiente = formulario.elements.ambiente;
+  const nomeEtapa = document.querySelector('#nome-etapa');
+  const voltar = document.querySelector('#voltar');
+  const confirmacao = document.querySelector('#confirmacao');
+  const titulo = formulario.elements.titulo;
+  const descricao = formulario.elements.descricao;
+  const enviar = document.querySelector('#enviar-chamado');
+  const foto = formulario.elements.foto;
+  const seletorFoto = document.querySelector('#seletor-foto');
+  const previaFoto = document.querySelector('#previa-foto');
+  const imagemFoto = document.querySelector('#imagem-foto');
+  const nomeFoto = document.querySelector('#nome-foto');
+  const removerFoto = document.querySelector('#remover-foto');
+  const recuperarFoto = document.querySelector('#recuperar-foto');
+  const enviarSemFoto = document.querySelector('#enviar-sem-foto');
+  const erroArquivo = document.querySelector('#erro-arquivo');
   const erroRegistro = document.querySelector('#erro-registro');
-  erroRegistro.hidden = true;
+  const etapas = [categoria, localizacao, detalhes];
+  let indice = 0;
+  let locais = [];
+  let categorias = [];
+  let enviando = false;
+  let urlFoto;
 
-  const dadosChamado = {
-    titulo: titulo.value.trim(),
-    categoria_id: categoriasAtivas.find(item => item.nome === formulario.elements.categoria.value)?.id,
-    local_id: ambiente.value,
-    descricao: descricao.value.trim(),
-    categoria: formulario.elements.categoria.value,
-    local: bloco.selectedOptions[0].textContent + ' · ' + ambiente.selectedOptions[0].textContent,
-  };
-  let chamado;
-  let fotoId;
-  registrandoChamado = true;
-  try {
-    const arquivo = foto.files[0];
-    if (arquivo) {
-      fotoId = crypto.randomUUID();
-      try {
-        await acessarFotos('readwrite', fotos => fotos.put(arquivo, fotoId));
-      } catch {
-        exibirFalhaFoto(true);
-        return;
-      }
+  function exibirFalhaUpload(exibir) {
+    if (recuperarFoto) recuperarFoto.hidden = !exibir;
+    if (enviar) enviar.hidden = exibir;
+  }
+
+  function prepararCatalogos() {
+    [...categoria.querySelectorAll('.category-option')].forEach(item => item.remove());
+    categorias.forEach(item => {
+      const label = document.createElement('label');
+      label.className = 'category-option';
+      const input = document.createElement('input');
+      input.type = 'radio'; input.name = 'categoria'; input.value = item.id; input.required = true;
+      label.append(input, document.createTextNode(item.nome));
+      categoria.querySelector('fieldset').append(label);
+    });
+    bloco.replaceChildren(new Option('Selecione um local', ''));
+    locais.forEach(item => bloco.add(new Option(item.nome, item.id)));
+    ambiente.replaceChildren(new Option('Selecione um local', ''));
+    ambiente.disabled = true;
+    if (!locais.length || !categorias.length) {
+      categoria.querySelector('button').disabled = true;
+      document.querySelector('#ajuda-categoria').textContent = 'Não há categorias ou locais ativos disponíveis.';
     }
-
-    chamado = registrarChamado({ ...dadosChamado, fotoId });
-  } catch {
-    if (fotoId) acessarFotos('readwrite', fotos => fotos.delete(fotoId)).catch(() => {});
-    erroRegistro.hidden = false;
-    erroRegistro.textContent = 'Não foi possível registrar o chamado nesta sessão. Tente novamente.';
-    return;
-  } finally {
-    registrandoChamado = false;
   }
 
-  document.querySelector('#numero-confirmacao').textContent = '#' + chamado.numero;
-  document.querySelector('#acompanhar-chamado').href = './detalhes-chamado.html?numero=' + chamado.numero;
-  formulario.hidden = true;
-  confirmacao.hidden = false;
-  voltar.closest('header').hidden = true;
-  confirmacao.querySelector('h1').focus();
-});
-
-voltar.addEventListener('click', (evento) => {
-  if (indiceEtapa > 0 && confirmacao.hidden) {
-    evento.preventDefault();
-    window.history.back();
-  }
-});
-
-for (const campo of [titulo, descricao]) {
-  campo.addEventListener('input', () => campo.setCustomValidity(''));
-}
-
-function atualizarFoto() {
-  if (urlFoto) URL.revokeObjectURL(urlFoto);
-  urlFoto = undefined;
-  previaFoto.hidden = true;
-  seletorFoto.hidden = false;
-  imagemFoto.removeAttribute('src');
-  nomeFoto.textContent = '';
-  erroArquivo.textContent = '';
-  exibirFalhaFoto(false);
-
-  const arquivo = foto.files[0];
-  if (!arquivo) return;
-
-  if (!['image/jpeg', 'image/png'].includes(arquivo.type) || arquivo.size > 5 * 1024 * 1024) {
-    foto.value = '';
-    erroArquivo.textContent = 'Escolha uma foto JPG ou PNG de até 5 MiB.';
-    return;
+  function exibirEtapa(foco = false) {
+    if (!confirmacao.hidden) return;
+    const atual = etapas[indice];
+    etapas.forEach(painel => {
+      painel.hidden = painel !== atual;
+      painel.querySelector('fieldset').disabled = painel !== atual;
+    });
+    nomeEtapa.textContent = ['Categoria', 'Localização', 'Descrição'][indice];
+    voltar.href = indice ? '#' + etapas[indice - 1].id : './index.html';
+    if (foco) atual.querySelector('h1')?.focus();
   }
 
-  urlFoto = URL.createObjectURL(arquivo);
-  imagemFoto.src = urlFoto;
-  nomeFoto.textContent = arquivo.name;
-  previaFoto.hidden = false;
-  seletorFoto.hidden = true;
-  removerFoto.focus();
-}
+  async function iniciar() {
+    try {
+      const [categoriasResposta, locaisResposta] = await Promise.all([
+        ZelaRecursos.listarCadastros('categoria'), ZelaRecursos.listarCadastros('local'),
+      ]);
+      categorias = ZelaRecursos.items(categoriasResposta);
+      locais = ZelaRecursos.items(locaisResposta);
+      prepararCatalogos(); exibirEtapa();
+    } catch (error) {
+      document.querySelector('#ajuda-categoria').textContent = error.message || 'Não foi possível carregar os cadastros.';
+      categoria.querySelector('button').disabled = true; exibirEtapa();
+    }
+  }
 
-foto.addEventListener('change', atualizarFoto);
-removerFoto.addEventListener('click', () => {
-  foto.value = '';
-  atualizarFoto();
-  foto.focus();
-});
+  formulario.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (enviando || !confirmacao.hidden) return;
+    if (indice < etapas.length - 1) { indice += 1; exibirEtapa(true); return; }
+    const dados = { titulo: titulo.value.trim(), descricao: descricao.value.trim(), local_id: ambiente.value, categoria_id: formulario.elements.categoria.value };
+    if (!dados.titulo || !dados.descricao || !dados.local_id || !dados.categoria_id) { formulario.reportValidity(); return; }
+    enviando = true; enviar.disabled = true; erroRegistro.hidden = true;
+    try {
+      const semFoto = event.submitter === enviarSemFoto;
+      if (semFoto && foto) foto.value = '';
+      const chamado = await ZelaRecursos.criarChamadoComImagem(dados, semFoto ? null : foto?.files?.[0]);
+      document.querySelector('#numero-confirmacao').textContent = chamado.id;
+      document.querySelector('.confirmation__intro').textContent = 'Sua solicitação foi registrada no Zela.';
+      document.querySelector('#acompanhar-chamado').href = './detalhes-chamado.html?id=' + encodeURIComponent(chamado.id);
+      formulario.hidden = true; confirmacao.hidden = false; voltar.closest('header').hidden = true;
+      confirmacao.querySelector('h1').focus();
+    } catch (error) {
+      erroRegistro.textContent = error.message || 'Não foi possível registrar o chamado. Tente novamente.';
+      erroRegistro.hidden = false;
+      if (foto?.files?.length) exibirFalhaUpload(true);
+      if (error.status === 0) {
+        try {
+          await ZelaRecursos.listarChamados({ limite: 20 });
+          erroRegistro.textContent = 'A confirmação falhou. Consulte seus chamados antes de tentar novamente.';
+        } catch { /* a mensagem original já informa a falha de conexão */ }
+      }
+    } finally { enviando = false; enviar.disabled = false; }
+  });
 
-bloco.addEventListener('change', atualizarAmbientes);
-window.addEventListener('hashchange', () => exibirEtapa(true));
-exibirEtapa();
+  foto?.addEventListener('change', async () => {
+    erroArquivo.textContent = '';
+    const arquivo = foto.files[0];
+    if (!arquivo) return;
+    try {
+      await ZelaRecursos.validarImagem(arquivo);
+      if (urlFoto) URL.revokeObjectURL(urlFoto);
+      urlFoto = URL.createObjectURL(arquivo);
+      imagemFoto.src = urlFoto; nomeFoto.textContent = arquivo.name; previaFoto.hidden = false; seletorFoto.hidden = true;
+    } catch (error) {
+      foto.value = ''; erroArquivo.textContent = error.message; erroRegistro.textContent = '';
+    }
+  });
+  removerFoto?.addEventListener('click', () => { foto.value = ''; if (urlFoto) URL.revokeObjectURL(urlFoto); urlFoto = undefined; previaFoto.hidden = true; seletorFoto.hidden = false; foto.focus(); });
+  recuperarFoto?.querySelector('button[type="submit"]')?.addEventListener('click', () => exibirFalhaUpload(false));
+
+  bloco.addEventListener('change', () => { ambiente.value = bloco.value; });
+  voltar.addEventListener('click', event => {
+    if (indice > 0 && confirmacao.hidden) { event.preventDefault(); indice -= 1; exibirEtapa(true); }
+  });
+  window.addEventListener('hashchange', () => {
+    const destino = etapas.findIndex(item => item.id === location.hash.slice(1));
+    if (destino >= 0 && destino <= indice) { indice = destino; exibirEtapa(true); }
+  });
+  ZelaApi.sessionReady.then(user => {
+    if (!user || user.perfil !== 'solicitante') { location.replace('../../login.html'); return; }
+    iniciar();
+  }).catch(() => location.replace('../../login.html'));
+}());

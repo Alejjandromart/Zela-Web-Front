@@ -6,8 +6,7 @@
         <title>Entrar | Zela</title>
         <link rel="stylesheet" href="./css/tokens.css">
         <link rel="stylesheet" href="./css/acesso.css">
-        <script src="./js/chamados.js" defer></script>
-        <script src="./js/registros.js" defer></script>
+        <script src="./js/api.js" defer></script>
         <script src="./js/acesso.js" defer></script>
     </head>
     <body>
@@ -16,7 +15,8 @@
             <main class="login-main">
                 <h1>Bem-vindo ao Zela</h1>
                 <p class="access-intro">Cuidar do campus ficou mais simples.</p>
-                <p class="access-note" id="cadastro-concluido" role="status" hidden>Cadastro simulado concluído. Você pode já acessar o Zela.</p>
+                <p class="access-note" id="cadastro-concluido" role="status" hidden>Cadastro concluído. Você já pode acessar o Zela.</p>
+                <p class="access-note access-note--error" id="acesso-mensagem" role="alert" hidden></p>
 
                 <form class="access-form" id="form-login" method="post">
                     <div class="access-field">

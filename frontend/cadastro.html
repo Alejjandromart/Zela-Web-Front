@@ -6,6 +6,7 @@
   <title>Criar conta | Zela</title>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/acesso.css">
+  <script src="./js/api.js" defer></script>
   <script src="./js/acesso.js" defer></script>
 </head>
 <body>
@@ -35,7 +36,8 @@
           <label for="confirmar-senha">Confirmar senha</label>
           <input id="confirmar-senha" name="confirmarSenha" type="password" autocomplete="new-password" placeholder="Digite a senha novamente" minlength="4" maxlength="8" required>
         </div>
-        <p class="access-note">Perfil de solicitante. Use dados fictícios para simular o cadastro.</p>
+        <p class="access-note" id="acesso-mensagem" role="alert" hidden></p>
+        <p class="access-note">Perfil de solicitante.</p>
         <button class="access-button" type="submit" disabled>Criar minha conta</button>
       </form>
       <a class="access-link" href="./login.html">Já tenho uma conta · Entrar</a>
