@@ -259,6 +259,7 @@ export TEST_PGPORT=55433
 export TEST_PGDATABASE=zela_test
 export TEST_PGUSER=zela_test
 unset TEST_DATABASE_URL
+npm run db:migrate
 npm test
 ```
 
@@ -277,7 +278,7 @@ for arquivo in frontend/js/api.js frontend/js/recursos.js frontend/js/chamado-ui
 done
 ```
 
-O relatório da TASK-20 registra 32/32 testes de backend e 12/12 testes de frontend executados, mas mantém pendentes a reinicialização real da aplicação e a validação manual visual. Consulte [Relatorio de Validacao TASK-20](zelaDocs/04-Gestao/Relatorio%20de%20Validacao%20TASK-20.md).
+O relatório da TASK-20 registra a execução histórica de 32/32 testes de backend e 12/12 de frontend. Na reexecução da `main` em 30/11/2026, passaram 33/33 testes de backend e 12/12 de frontend, sem falhas ou testes ignorados. Consulte o [relatório e as evidências da execução](zelaDocs/04-Gestao/Relatorio%20de%20Validacao%20TASK-20.md#9-reexecução-automatizada-em-30112026). A reinicialização real da aplicação e a validação manual no navegador continuam pendentes.
 
 ## Roteiro de demonstração
 

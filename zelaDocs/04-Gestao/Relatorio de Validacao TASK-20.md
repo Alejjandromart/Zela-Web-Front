@@ -36,6 +36,7 @@ export TEST_PGDATABASE=zela_test
 export TEST_PGUSER=zela_test
 unset TEST_DATABASE_URL
 
+npm run db:migrate
 npm test
 cd ..
 node --test tests/contrato-frontend.test.cjs tests/auth-frontend.test.cjs
@@ -95,7 +96,7 @@ Não foram incluídas credenciais reais, tokens ou dados sensíveis neste relat�
 
 Os testes existentes foram executados:
 
-- `backend/tests/app.test.js`: 21 testes de integração HTTP e regras de negócio.
+- `backend/tests/app.test.js`: 22 testes de integração HTTP e regras de negócio na execução histórica registrada na seção 7.
 - `backend/tests/db.test.js`: 7 testes de PostgreSQL, schema, constraints e transações.
 - `backend/tests/transaction.unit.test.js`: 3 testes unitários de commit, rollback e retry serializável.
 - `tests/auth-frontend.test.cjs`: 2 testes de autenticação frontend aprovados.
@@ -129,3 +130,31 @@ Riscos restantes:
 Os testes automatizados do frontend foram executados e passaram: 12/12 em `tests/contrato-frontend.test.cjs` e `tests/auth-frontend.test.cjs`, além das verificações `node --check` dos oito módulos JavaScript. Permanecem pendentes a reinicialização real da aplicação e a validação manual no navegador.
 
 Executar a reinicialização real da aplicação e a validação manual do frontend. A TASK-20 só deve ser marcada como concluída após revisar essas evidências. A TASK-21 não deve ser marcada como concluída enquanto essas pendências forem relevantes para a entrega.
+
+## 9. Reexecução automatizada em 30/11/2026
+
+Revisão testada na `main`: [`e6299deb9510c6e40e412fbf745f95cd2825eabb`](https://github.com/Alejjandromart/Zela-Web-Front/commit/e6299deb9510c6e40e412fbf745f95cd2825eabb).
+
+A execução usou Windows, Node.js `v22.18.0`, npm `10.9.3` e PostgreSQL `16.16` em um contêiner descartável com a imagem `postgres:16-alpine`, acessível apenas pela interface local. O banco `zela_test` foi configurado com `NODE_ENV=test` e `TEST_PG*`.
+
+```bash
+cd backend
+npm ci --no-audit --no-fund
+npm run db:migrate
+npm test
+cd ..
+node --test tests/contrato-frontend.test.cjs tests/auth-frontend.test.cjs
+```
+
+| Grupo | Executados | Aprovados | Falhas | Ignorados | Cancelados |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Backend: integração HTTP (`app.test.js`) | 23 | 23 | 0 | 0 | 0 |
+| Backend: PostgreSQL e transações | 10 | 10 | 0 | 0 | 0 |
+| Frontend: contrato e autenticação | 12 | 12 | 0 | 0 | 0 |
+
+- [Backend: saída do terminal com migrações e as duas etapas do runner](evidencias/task-20/backend.tap.txt)
+- [Frontend: saída do runner Node em TAP](evidencias/task-20/frontend.tap.txt)
+
+A suíte atual do backend inclui o teste de CORS para as origens locais padrão e soma 33 testes. O total de 32 corresponde ao registro histórico da seção 7. A primeira tentativa desta reexecução usou um banco vazio e encontrou 14 falhas no grupo HTTP por falta do esquema. Na execução acima, as duas migrações foram aplicadas antes da suíte e os dois comandos de teste terminaram com código 0.
+
+A reinicialização real da aplicação, a recuperação visual de upload e a validação manual no navegador continuam pendentes.

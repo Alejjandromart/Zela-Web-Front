@@ -1,0 +1,1100 @@
+
+> zela-backend@0.1.0 db:migrate
+> node scripts/migrate.js
+
+Migrations aplicadas: 001_create_schema_migrations.sql, 002_create_zela_schema.sql
+
+> zela-backend@0.1.0 test
+> node --test --test-concurrency=1 tests/app.test.js && node --test --test-concurrency=1 tests/db.test.js tests/transaction.unit.test.js
+
+TAP version 13
+# Subtest: health check responde com o status operacional do backend
+ok 1 - health check responde com o status operacional do backend
+  ---
+  duration_ms: 48.5929
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/nao-existe',
+#   name: 'HttpError',
+#   code: 'ROTA_NAO_ENCONTRADA',
+#   message: 'A rota solicitada não foi encontrada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: rota desconhecida usa o formato centralizado de erro
+ok 2 - rota desconhecida usa o formato centralizado de erro
+  ---
+  duration_ms: 9.1934
+  type: 'test'
+  ...
+# Subtest: CORS permite a origem do frontend configurada
+ok 3 - CORS permite a origem do frontend configurada
+  ---
+  duration_ms: 8.0343
+  type: 'test'
+  ...
+# Subtest: CORS aceita as origens locais padrão sem configuração explícita
+ok 4 - CORS aceita as origens locais padrão sem configuração explícita
+  ---
+  duration_ms: 0.4534
+  type: 'test'
+  ...
+# Subtest: helpers de resposta seguem o envelope oficial e a paginação
+ok 5 - helpers de resposta seguem o envelope oficial e a paginação
+  ---
+  duration_ms: 13.7693
+  type: 'test'
+  ...
+# Subtest: valida UUID e parâmetros de paginação conforme o contrato
+ok 6 - valida UUID e parâmetros de paginação conforme o contrato
+  ---
+  duration_ms: 1.4331
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/400',
+#   name: 'HttpError',
+#   code: 'ERRO_400',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/401',
+#   name: 'HttpError',
+#   code: 'ERRO_401',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/403',
+#   name: 'HttpError',
+#   code: 'ERRO_403',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/404',
+#   name: 'HttpError',
+#   code: 'ERRO_404',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/409',
+#   name: 'HttpError',
+#   code: 'ERRO_409',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/413',
+#   name: 'HttpError',
+#   code: 'ERRO_413',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/415',
+#   name: 'HttpError',
+#   code: 'ERRO_415',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/422',
+#   name: 'HttpError',
+#   code: 'ERRO_422',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro/500',
+#   name: 'HttpError',
+#   code: 'ERRO_500',
+#   message: 'Mensagem pública controlada.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/erro-interno',
+#   name: 'Error',
+#   code: undefined,
+#   message: 'SQL secreto: senha=nao-expor',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: erros centralizados cobrem status previstos sem expor detalhes internos
+ok 7 - erros centralizados cobrem status previstos sem expor detalhes internos
+  ---
+  duration_ms: 23.2978
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/eco',
+#   name: 'HttpError',
+#   code: 'TIPO_DE_MIDIA_NAO_SUPORTADO',
+#   message: 'O tipo de mídia da requisição não é compatível.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: rejeita mídia incompatível e mantém o prefixo da API
+ok 8 - rejeita mídia incompatível e mantém o prefixo da API
+  ---
+  duration_ms: 7.7914
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/cadastro',
+#   name: 'HttpError',
+#   code: 'EMAIL_EM_USO',
+#   message: 'O e-mail informado já está cadastrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: cadastra solicitante com e-mail normalizado e hash Argon2id
+ok 9 - cadastra solicitante com e-mail normalizado e hash Argon2id
+  ---
+  duration_ms: 252.5307
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/cadastro',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/cadastro',
+#   name: 'HttpError',
+#   code: 'EMAIL_INVALIDO',
+#   message: 'O e-mail informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/cadastro',
+#   name: 'HttpError',
+#   code: 'SENHA_INVALIDA',
+#   message: 'A senha deve ter entre 4 e 8 caracteres.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/cadastro',
+#   name: 'HttpError',
+#   code: 'SENHA_INVALIDA',
+#   message: 'A senha deve ter entre 4 e 8 caracteres.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: rejeita campos inválidos no cadastro de solicitante
+ok 10 - rejeita campos inválidos no cadastro de solicitante
+  ---
+  duration_ms: 9.2505
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/auth/me',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: faz login, consulta me e revoga a sessão no logout
+ok 11 - faz login, consulta me e revoga a sessão no logout
+  ---
+  duration_ms: 188.7276
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/login',
+#   name: 'HttpError',
+#   code: 'CREDENCIAIS_INVALIDAS',
+#   message: 'E-mail ou senha inválidos.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/auth/login',
+#   name: 'HttpError',
+#   code: 'CREDENCIAIS_INVALIDAS',
+#   message: 'E-mail ou senha inválidos.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/auth/me',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/auth/me',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/auth/me',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: rejeita credenciais inválidas e tokens ausentes ou inválidos
+ok 12 - rejeita credenciais inválidas e tokens ausentes ou inválidos
+  ---
+  duration_ms: 177.5687
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/auth/me',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: não aceita sessão expirada
+ok 13 - não aceita sessão expirada
+  ---
+  duration_ms: 1285.1863
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/teste/chamados/a417d73b-c212-478c-8513-b14ac3a45ba9',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/teste/chamados/a417d73b-c212-478c-8513-b14ac3a45ba9',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/teste/chamados/a417d73b-c212-478c-8513-b14ac3a45ba9',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/teste/chamados/a417d73b-c212-478c-8513-b14ac3a45ba9/principal',
+#   name: 'HttpError',
+#   code: 'PRINCIPAL_NECESSARIO',
+#   message: 'Somente o principal atual pode executar esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/teste/chamados/a417d73b-c212-478c-8513-b14ac3a45ba9/principal',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/teste/admin',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/teste/chamados/a417d73b-c212-478c-8513-b14ac3a45ba9',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: aplica autorização por perfil, proprietário, vínculo e principal atual
+ok 14 - aplica autorização por perfil, proprietário, vínculo e principal atual
+  ---
+  duration_ms: 141.3692
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/locais',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/locais/not-a-uuid',
+#   name: 'HttpError',
+#   code: 'UUID_MALFORMADO',
+#   message: 'O identificador deve ser um UUID válido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/locais?ativo=false',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/locais?ativo=todos',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'DELETE',
+#   path: '/api/v1/locais/030af887-32d4-460f-b922-43a6c4e3099c',
+#   name: 'HttpError',
+#   code: 'LOCAL_VINCULADO',
+#   message: 'O local possui vínculos e não pode ser excluído.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'DELETE',
+#   path: '/api/v1/categorias/091be34a-09e2-4be8-9737-7b8157f53414',
+#   name: 'HttpError',
+#   code: 'CATEGORIA_VINCULADO',
+#   message: 'O categoria possui vínculos e não pode ser excluído.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'DELETE',
+#   path: '/api/v1/locais/c658fe90-5c37-4611-b643-b753e6c1aa7a',
+#   name: 'HttpError',
+#   code: 'LOCAL_NAO_ENCONTRADO',
+#   message: 'O local não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: executa CRUD de locais e categorias com filtros, paginação e integridade
+ok 15 - executa CRUD de locais e categorias com filtros, paginação e integridade
+  ---
+  duration_ms: 158.4233
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'A senha deve ter entre 4 e 8 caracteres.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'A senha deve ter entre 4 e 8 caracteres.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'EMAIL_EM_USO',
+#   message: 'O e-mail informado já está cadastrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'CATEGORIAS_INVALIDAS',
+#   message: 'As categorias informadas são inválidas ou estão inativas.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'CATEGORIAS_INVALIDAS',
+#   message: 'As categorias informadas são inválidas ou estão inativas.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'CATEGORIAS_INVALIDAS',
+#   message: 'As categorias informadas são inválidas ou estão inativas.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/tecnicos?disponivel=talvez',
+#   name: 'HttpError',
+#   code: 'PARAMETRO_INVALIDO',
+#   message: 'O parâmetro de consulta é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/tecnicos',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/tecnicos/1bd6d1c3-cd49-41f6-ba0d-98eef0bc82bf',
+#   name: 'HttpError',
+#   code: 'CATEGORIAS_INVALIDAS',
+#   message: 'As categorias informadas são inválidas ou estão inativas.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/tecnicos/1bd6d1c3-cd49-41f6-ba0d-98eef0bc82bf',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/tecnicos/not-a-uuid',
+#   name: 'HttpError',
+#   code: 'UUID_MALFORMADO',
+#   message: 'O identificador deve ser um UUID válido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: administra técnicos com transação, especialidades, filtros e autorização
+ok 16 - administra técnicos com transação, especialidades, filtros e autorização
+  ---
+  duration_ms: 1143.1418
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'UUID_MALFORMADO',
+#   message: 'O identificador deve ser um UUID válido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'UUID_MALFORMADO',
+#   message: 'O identificador deve ser um UUID válido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'REFERENCIA_INVALIDA',
+#   message: 'O local informado não existe ou está inativo.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'REFERENCIA_INVALIDA',
+#   message: 'O local informado não existe ou está inativo.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'REFERENCIA_INVALIDA',
+#   message: 'A categoria informada não existe ou está inativa.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'REFERENCIA_INVALIDA',
+#   message: 'A categoria informada não existe ou está inativa.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/370df1c2-7d82-4345-8bfe-deddfcc987e4',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/370df1c2-7d82-4345-8bfe-deddfcc987e4',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados?estado=desconhecido',
+#   name: 'HttpError',
+#   code: 'PARAMETRO_INVALIDO',
+#   message: 'O parâmetro de consulta é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados?limite=101',
+#   name: 'HttpError',
+#   code: 'PARAMETRO_INVALIDO',
+#   message: 'O parâmetro de consulta é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/not-a-uuid',
+#   name: 'HttpError',
+#   code: 'UUID_MALFORMADO',
+#   message: 'O identificador deve ser um UUID válido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: cadastra e consulta chamados com autorização, filtros, totais e ordenação
+ok 17 - cadastra e consulta chamados com autorização, filtros, totais e ordenação
+  ---
+  duration_ms: 421.7061
+  type: 'test'
+  ...
+# Subtest: atribui automaticamente por carga, histórico e concorrência
+ok 18 - atribui automaticamente por carga, histórico e concorrência
+  ---
+  duration_ms: 314.9957
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/92da4305-14da-4662-980f-c7abf2977353/equipe',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/92da4305-14da-4662-980f-c7abf2977353/equipe',
+#   name: 'HttpError',
+#   code: 'EQUIPE_DESATUALIZADA',
+#   message: 'A equipe do chamado foi alterada por outra operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/92da4305-14da-4662-980f-c7abf2977353',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/92da4305-14da-4662-980f-c7abf2977353/equipe',
+#   name: 'HttpError',
+#   code: 'EQUIPE_NAO_PODE_FICAR_VAZIA',
+#   message: 'Chamados em atendimento devem possuir equipe.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/92da4305-14da-4662-980f-c7abf2977353/equipe',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_EDITAVEL',
+#   message: 'A equipe não pode ser alterada neste estado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/f0bd7408-910c-4718-9a3b-289f177ab25a/equipe',
+#   name: 'HttpError',
+#   code: 'COMPOSICAO_EQUIPE_INVALIDA',
+#   message: 'A composição da equipe é inválida.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/f0bd7408-910c-4718-9a3b-289f177ab25a/equipe',
+#   name: 'HttpError',
+#   code: 'COMPOSICAO_EQUIPE_INVALIDA',
+#   message: 'A composição da equipe é inválida.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PUT',
+#   path: '/api/v1/chamados/022fb8fd-d95c-4581-b922-114e9a5706c5/equipe',
+#   name: 'HttpError',
+#   code: 'EQUIPE_DESATUALIZADA',
+#   message: 'A equipe do chamado foi alterada por outra operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: gerencia equipe manualmente com versão, idempotência, histórico e bloqueio
+ok 19 - gerencia equipe manualmente com versão, idempotência, histórico e bloqueio
+  ---
+  duration_ms: 403.7744
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/3040be3f-4c44-4936-9c42-4a9a3144db91/historico',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/3040be3f-4c44-4936-9c42-4a9a3144db91/historico',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: consulta histórico autorizado, paginado e sem efeito de comentários
+ok 20 - consulta histórico autorizado, paginado e sem efeito de comentários
+  ---
+  duration_ms: 173.6959
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/ba62f6b6-07db-4861-8282-53bc85816ad2/estado',
+#   name: 'HttpError',
+#   code: 'PERFIL_SEM_PERMISSAO',
+#   message: 'O perfil não tem permissão para esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/ba62f6b6-07db-4861-8282-53bc85816ad2/estado',
+#   name: 'HttpError',
+#   code: 'PRINCIPAL_NECESSARIO',
+#   message: 'Somente o principal atual pode executar esta operação.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/62ab85da-301d-4545-aa45-5bb639e99c70/estado',
+#   name: 'HttpError',
+#   code: 'NOTA_CONCLUSAO_OBRIGATORIA',
+#   message: 'Informe a nota para concluir o chamado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/62ab85da-301d-4545-aa45-5bb639e99c70/estado',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/62ab85da-301d-4545-aa45-5bb639e99c70/estado',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/ba62f6b6-07db-4861-8282-53bc85816ad2/estado',
+#   name: 'HttpError',
+#   code: 'NOTA_CONCLUSAO_OBRIGATORIA',
+#   message: 'Informe a nota para concluir o chamado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/ba62f6b6-07db-4861-8282-53bc85816ad2/estado',
+#   name: 'HttpError',
+#   code: 'TRANSICAO_ESTADO_INVALIDA',
+#   message: 'A transição de estado solicitada não é permitida.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'PATCH',
+#   path: '/api/v1/chamados/ba62f6b6-07db-4861-8282-53bc85816ad2/estado',
+#   name: 'HttpError',
+#   code: 'TRANSICAO_ESTADO_INVALIDA',
+#   message: 'A transição de estado solicitada não é permitida.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: inicia e conclui chamados somente pelo principal com histórico transacional
+ok 21 - inicia e conclui chamados somente pelo principal com histórico transacional
+  ---
+  duration_ms: 216.3594
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'CAMPO_INVALIDO',
+#   message: 'O campo informado é inválido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/fb51d9ba-814f-4038-85e5-22fc94ed6407/comentarios',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: gerencia comentários autorizados sem alterar a movimentação do chamado
+ok 22 - gerencia comentários autorizados sem alterar a movimentação do chamado
+  ---
+  duration_ms: 214.9565
+  type: 'test'
+  ...
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/ea470733-d7ab-4da0-bdc8-60d4e3b1d48e/anexos/245549be-8eaa-4211-9c45-c6470e81b9d2',
+#   name: 'HttpError',
+#   code: 'CHAMADO_NAO_ENCONTRADO',
+#   message: 'O chamado não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/ea470733-d7ab-4da0-bdc8-60d4e3b1d48e/anexos/d8f9ef07-42d6-497c-aae9-eda66e66e571',
+#   name: 'HttpError',
+#   code: 'ANEXO_NAO_ENCONTRADO',
+#   message: 'O anexo não foi encontrado.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'GET',
+#   path: '/api/v1/chamados/ea470733-d7ab-4da0-bdc8-60d4e3b1d48e/anexos/245549be-8eaa-4211-9c45-c6470e81b9d2',
+#   name: 'HttpError',
+#   code: 'SESSAO_INVALIDA',
+#   message: 'A sessão é inválida ou expirou.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'TIPO_DE_MIDIA_NAO_SUPORTADO',
+#   message: 'A imagem deve ser JPEG ou PNG.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Falha HTTP interna: {
+#   method: 'POST',
+#   path: '/api/v1/chamados',
+#   name: 'HttpError',
+#   code: 'CONTEUDO_MUITO_GRANDE',
+#   message: 'O conteúdo enviado excede o limite permitido.',
+#   detail: undefined,
+#   constraint: undefined
+# }
+# Subtest: armazena imagens de abertura e conclusão com validação e acesso protegido
+ok 23 - armazena imagens de abertura e conclusão com validação e acesso protegido
+  ---
+  duration_ms: 294.8915
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16038.1346
+TAP version 13
+# Subtest: conecta ao PostgreSQL de testes
+ok 1 - conecta ao PostgreSQL de testes
+  ---
+  duration_ms: 37.0121
+  type: 'test'
+  ...
+# Subtest: executa migrations reproduzíveis no banco de testes
+ok 2 - executa migrations reproduzíveis no banco de testes
+  ---
+  duration_ms: 33.1344
+  type: 'test'
+  ...
+# Subtest: schema cria as 11 tabelas do modelo e as chaves principais
+ok 3 - schema cria as 11 tabelas do modelo e as chaves principais
+  ---
+  duration_ms: 24.9369
+  type: 'test'
+  ...
+# Subtest: integridade impede dois principais e dois anexos da mesma finalidade
+ok 4 - integridade impede dois principais e dois anexos da mesma finalidade
+  ---
+  duration_ms: 195.2469
+  type: 'test'
+  ...
+# Subtest: CHECKs preservam estados, papéis e conclusão
+ok 5 - CHECKs preservam estados, papéis e conclusão
+  ---
+  duration_ms: 170.8732
+  type: 'test'
+  ...
+# Subtest: faz commit de uma transação
+ok 6 - faz commit de uma transação
+  ---
+  duration_ms: 27.0816
+  type: 'test'
+  ...
+# Subtest: faz rollback e libera a conexão quando a transação falha
+ok 7 - faz rollback e libera a conexão quando a transação falha
+  ---
+  duration_ms: 10.7381
+  type: 'test'
+  ...
+# Subtest: helper transacional confirma e libera a conexão
+ok 8 - helper transacional confirma e libera a conexão
+  ---
+  duration_ms: 3.3314
+  type: 'test'
+  ...
+# Subtest: helper transacional reverte e libera a conexão após falha
+ok 9 - helper transacional reverte e libera a conexão após falha
+  ---
+  duration_ms: 0.8049
+  type: 'test'
+  ...
+# Subtest: helper serializável repete a transação após conflito limitado
+ok 10 - helper serializável repete a transação após conflito limitado
+  ---
+  duration_ms: 0.6499
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 972.1843

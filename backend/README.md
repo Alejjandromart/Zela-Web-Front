@@ -83,7 +83,7 @@ docker run --name zela-test-postgres \
   -d postgres:16-alpine
 ```
 
-Depois de aguardar `pg_isready`, exporte `TEST_PGHOST=127.0.0.1`, `TEST_PGPORT=55433`, `TEST_PGDATABASE=zela_test` e `TEST_PGUSER=zela_test`, e execute `npm test`.
+Depois de aguardar `pg_isready`, exporte `NODE_ENV=test`, `TEST_PGHOST=127.0.0.1`, `TEST_PGPORT=55433`, `TEST_PGDATABASE=zela_test` e `TEST_PGUSER=zela_test`. Execute `npm run db:migrate` no banco isolado antes de `npm test`, pois o grupo HTTP precisa do esquema inicializado.
 
 ## Arquitetura
 

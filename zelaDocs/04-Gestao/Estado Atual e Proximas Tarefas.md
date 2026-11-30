@@ -45,6 +45,14 @@ tags: [zela, estado-atual]
 3. Atualizar o checklist e marcar TASK-21 somente após evidência completa; não iniciar novas tarefas automaticamente.
 
 ## Diário de progresso (preencher após cada sessão)
+
+### 2026-11-30 — Reexecução automatizada da TASK-20 na `main`
+
+- **Revisão testada:** `e6299deb9510c6e40e412fbf745f95cd2825eabb`.
+- **Resultado:** backend 33/33 em PostgreSQL 16.16 descartável, após `npm run db:migrate`, e frontend 12/12 com `node --test`. Zero falhas, ignorados ou cancelados.
+- **Evidência:** [comandos, ambiente e logs do runner](Relatorio%20de%20Validacao%20TASK-20.md#9-reexecução-automatizada-em-30112026).
+- **Pendências:** reinicialização real da aplicação, validação manual no navegador e recuperação visual de upload.
+
 ### AAAA-MM-DD — Tarefa
 - **Objetivo:**
 - **Arquivos alterados:**

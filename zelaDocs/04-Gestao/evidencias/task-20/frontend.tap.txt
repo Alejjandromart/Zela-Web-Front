@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: cliente HTTP envia JSON, guarda o token e inclui Bearer em requisições protegidas
+ok 1 - cliente HTTP envia JSON, guarda o token e inclui Bearer em requisições protegidas
+  ---
+  duration_ms: 38.7733
+  type: 'test'
+  ...
+# Subtest: 401 remove a sessão local e logout revoga a sessão antes da limpeza
+ok 2 - 401 remove a sessão local e logout revoga a sessão antes da limpeza
+  ---
+  duration_ms: 5.5402
+  type: 'test'
+  ...
+# Subtest: comentários são compartilhados e preservam a última movimentação
+ok 3 - comentários são compartilhados e preservam a última movimentação
+  ---
+  duration_ms: 30.7503
+  type: 'test'
+  ...
+# Subtest: comentários legados saem do histórico sem perda ou duplicação
+ok 4 - comentários legados saem do histórico sem perda ou duplicação
+  ---
+  duration_ms: 5.4569
+  type: 'test'
+  ...
+# Subtest: versão desatualizada preserva a equipe e reenvio idêntico é idempotente
+ok 5 - versão desatualizada preserva a equipe e reenvio idêntico é idempotente
+  ---
+  duration_ms: 11.886
+  type: 'test'
+  ...
+# Subtest: estado final e composição da equipe são validados na gravação
+ok 6 - estado final e composição da equipe são validados na gravação
+  ---
+  duration_ms: 10.4381
+  type: 'test'
+  ...
+# Subtest: cadastros vinculados são preservados e cadastros livres podem ser excluídos
+ok 7 - cadastros vinculados são preservados e cadastros livres podem ser excluídos
+  ---
+  duration_ms: 8.0623
+  type: 'test'
+  ...
+# Subtest: fila usa movimentação decrescente e histórico mantém ordem cronológica
+ok 8 - fila usa movimentação decrescente e histórico mantém ordem cronológica
+  ---
+  duration_ms: 17.2731
+  type: 'test'
+  ...
+# Subtest: comentários legados sobrevivem à próxima alteração de equipe e de estado
+ok 9 - comentários legados sobrevivem à próxima alteração de equipe e de estado
+  ---
+  duration_ms: 6.5237
+  type: 'test'
+  ...
+# Subtest: locais de mesmo nome em blocos diferentes mantêm os vínculos corretos
+ok 10 - locais de mesmo nome em blocos diferentes mantêm os vínculos corretos
+  ---
+  duration_ms: 5.2632
+  type: 'test'
+  ...
+# Subtest: comentários distintos publicados no mesmo instante mantêm seus identificadores
+ok 11 - comentários distintos publicados no mesmo instante mantêm seus identificadores
+  ---
+  duration_ms: 4.5113
+  type: 'test'
+  ...
+# Subtest: eventos novos identificam autoria mesmo quando registrados no mesmo instante
+ok 12 - eventos novos identificam autoria mesmo quando registrados no mesmo instante
+  ---
+  duration_ms: 8.4749
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 269.6753
